@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographie : Maîtriser l'Agilité, Scrum et Kanban</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa; /* Light background */
+            color: #343a40; /* Dark text */
+        }
+        h1, h2, h3 {
+            color: #FF6B6B; /* Coral Red for headers */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .card-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            background-color: #FFFFFF;
+            border: 2px solid #FF9800; /* Orange border */
+            color: #343a40;
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .card-item:hover {
+            transform: translateY(-5px);
+        }
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 700px;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            position: relative;
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .quiz-option {
+            background-color: #fffaf0; /* Light cream */
+            border: 1px solid #FFD166; /* Amber border */
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .quiz-option:hover {
+            background-color: #FFD166; /* Amber */
+            border-color: #FF9800; /* Orange */
+        }
+        .quiz-option.selected {
+            background-color: #FFD166;
+            border-color: #FF9800;
+        }
+        .quiz-option.correct {
+            background-color: #A7F3D0; /* Green */
+            border-color: #34D399;
+        }
+        .quiz-option.incorrect {
+            background-color: #FECACA; /* Red */
+            border-color: #EF4444;
+        }
+        .flow-arrow {
+            color: #FF9800; /* Orange for arrows */
+        }
+    </style>
+</head>
+<body class="text-[#343a40]">
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#FF6B6B] mb-2">Infographie : Maîtriser l'Agilité, Scrum et Kanban 🚀</h1>
+            <p class="text-lg text-[#6f42c1]">Adoptez une mentalité de projet flexible et performante.</p>
+        </header>
+
+        <main class="space-y-12">
+
+            <section id="agile-intro">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#FF6B6B]">1. L'Agilité : Une Révolution dans la Gestion de Projet ✨</h2>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <p class="mb-6 text-center text-gray-700">L'Agilité est bien plus qu'une simple méthode ; c'est une philosophie qui place l'<strong>adaptation au changement</strong> et la <strong>satisfaction client</strong> au cœur des projets. Née du Manifeste Agile en 2001, elle offre une alternative flexible aux approches traditionnelles en cascade. 🌊</p>
+                    
+                    <div class="mb-8 p-4 bg-yellow-50 rounded-lg shadow-sm border-2 border-[#FFD166]">
+                        <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Le Manifeste Agile : Les Fondamentaux 📜</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 text-[#FF9800]">Les 4 Valeurs Fondamentales :</h4>
+                                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                    <li>Les <strong>individus et leurs interactions</strong> plus que les processus et les outils.</li>
+                                    <li>Des <strong>logiciels opérationnels</strong> plus qu’une documentation exhaustive.</li>
+                                    <li>La <strong>collaboration avec les clients</strong> plus que la négociation contractuelle.</li>
+                                    <li>L’<strong>adaptation au changement</strong> plus que le suivi d’un plan.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 text-[#FF9800]">Les 12 Principes du Développement Agile :</h4>
+                                <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                                    <li>Notre plus haute priorité est de satisfaire le client en livrant rapidement et régulièrement des fonctionnalités à grande valeur ajoutée.</li>
+                                    <li>Accueillez positivement les changements de besoins, même tard dans le projet. Les processus Agiles exploitent le changement pour donner un avantage compétitif au client.</li>
+                                    <li>Livrez fréquemment un logiciel opérationnel avec des cycles de quelques semaines à quelques mois et une préférence pour les plus courts.</li>
+                                    <li>Les utilisateurs ou leurs représentants et les développeurs doivent travailler ensemble quotidiennement tout au long du projet.</li>
+                                    <li>Réalisez les projets avec des personnes motivées. Fournissez-leur l’environnement et le soutien dont ils ont besoin et faites-leur confiance pour atteindre les objectifs fixés.</li>
+                                    <li>La méthode la plus simple et la plus efficace pour transmettre de l’information à l'équipe de développement et à l’intérieur de celle-ci est le dialogue en face à face.</li>
+                                    <li>Un logiciel opérationnel est la principale mesure d’avancement.</li>
+                                    <li>Les processus Agiles encouragent un rythme de développement soutenable. Ensemble, les commanditaires, les développeurs et les utilisateurs devraient être capables de maintenir indéfiniment un rythme constant.</li>
+                                    <li>Une attention continue à l'excellence technique et à une bonne conception renforce l’Agilité.</li>
+                                    <li>La simplicité – c’est-à-dire l’art de minimiser la quantité de travail inutile – est essentielle.</li>
+                                    <li>Les meilleures architectures, spécifications et conceptions émergent d'équipes autoorganisées.</li>
+                                    <li>À intervalles réguliers, l'équipe réfléchit aux moyens de devenir plus efficace, puis règle et modifie son comportement en conséquence.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-yellow-50 rounded-lg shadow-sm cursor-pointer" id="openEmpirismeModal">
+                        <span class="text-4xl mb-2 block">🔬</span>
+                        <p class="font-semibold text-lg">Processus Empirique</p>
+                        <p class="text-sm text-gray-600">Transparence, Inspection, Adaptation.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <hr class="border-t-2 border-[#FF9800] my-12">
+
+            <section id="scrum-team">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#6f42c1]">2. L'Équipe Scrum : Le Cœur de l'Agilité 💖</h2>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <p class="mb-6 text-center text-gray-700">L'équipe Scrum est une unité <strong>pluridisciplinaire</strong> et <strong>auto-organisée</strong>, composée de professionnels dédiés à un seul objectif : livrer de la valeur. Elle est le moteur du développement Agile. 🏎️</p>
+                    <div class="chart-container mb-6"> <!-- Re-inserted employeeChart here -->
+                        <canvas id="employeeChart"></canvas>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="card-item" id="openProductOwnerModal">
+                            <span class="text-3xl mr-3">👑</span>
+                            <div class="flex-1">Product Owner</div>
+                        </div>
+                        <div class="card-item" id="openScrumMasterModal">
+                            <span class="text-3xl mr-3">🛡️</span>
+                            <div class="flex-1">Scrum Master</div>
+                        </div>
+                        <div class="card-item" id="openDevelopersModal">
+                            <span class="text-3xl mr-3">👨‍💻</span>
+                            <div class="flex-1">Développeurs</div>
+                        </div>
+                        <div class="card-item" id="openStakeholdersModal">
+                            <span class="text-3xl mr-3">👥</span>
+                            <div class="flex-1">Parties Prenantes</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-t-2 border-[#FF9800] my-12">
+
+            <section id="scrum-events">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#FF6B6B]">3. Les Cérémonies Scrum : Rythme et Transparence ⏰</h2>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <p class="mb-6 text-center text-gray-700">Les événements Scrum sont des moments clés et limités dans le temps qui structurent le travail de l'équipe et favorisent la communication et l'inspection. 🗣️</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="card-item" id="openDailyScrumModal">
+                            <span class="text-3xl mr-3">🗓️</span>
+                            <div class="flex-1">Daily Scrum</div>
+                        </div>
+                        <div class="card-item" id="openSprintPlanningModal">
+                            <span class="text-3xl mr-3">📋</span>
+                            <div class="flex-1">Sprint Planning</div>
+                        </div>
+                        <div class="card-item" id="openSprintReviewModal">
+                            <span class="text-3xl mr-3">📈</span>
+                            <div class="flex-1">Sprint Review</div>
+                        </div>
+                        <div class="card-item" id="openRetrospectiveModal">
+                            <span class="text-3xl mr-3">🔄</span>
+                            <div class="flex-1">Sprint Retrospective</div>
+                        </div>
+                        <div class="card-item md:col-span-2" id="openPlanningPokerModal">
+                            <span class="text-3xl mr-3">🃏</span>
+                            <div class="flex-1">Estimer avec le Planning Poker</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-t-2 border-[#FF9800] my-12">
+
+            <section id="scrum-artifacts">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#6f42c1]">4. Les Artefacts Scrum : La Trace du Travail 🗺️</h2>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <p class="mb-6 text-center text-gray-700">Les artefacts Scrum représentent le travail et la valeur. Ils sont conçus pour maximiser la transparence des informations clés. 💎</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="card-item" id="openProductBacklogModal">
+                            <span class="text-3xl mr-3">📦</span>
+                            <div class="flex-1">Product Backlog</div>
+                        </div>
+                        <div class="card-item" id="openSprintBacklogModal">
+                            <span class="text-3xl mr-3">📝</span>
+                            <div class="flex-1">Sprint Backlog</div>
+                        </div>
+                        <div class="card-item" id="openIncrementModal">
+                            <span class="text-3xl mr-3">➕</span>
+                            <div class="flex-1">Incrément</div>
+                        </div>
+                        <div class="card-item md:col-span-3" id="openDoDModal">
+                            <span class="text-3xl mr-3">✅</span>
+                            <div class="flex-1">Definition of Done (DoD)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-t-2 border-[#FF9800] my-12">
+
+            <section id="kanban">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#FF6B6B]">5. Kanban : Le Flux Continu et l'Optimisation 🚦</h2>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <p class="mb-6 text-center text-gray-700">Kanban est une méthode Agile axée sur la <strong>visualisation du flux de travail</strong> et l'<strong>optimisation</strong> de la production, souvent utilisée en complément de Scrum. 🚀</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="card-item" id="openKanbanIntroModal">
+                            <span class="text-3xl mr-3">💡</span>
+                            <div class="flex-1">Introduction à Kanban</div>
+                        </div>
+                        <div class="card-item" id="openWIPModal">
+                            <span class="text-3xl mr-3">🚧</span>
+                            <div class="flex-1">Limiter le Work In Progress (WIP)</div>
+                        </div>
+                        <div class="card-item" id="openKanbanMetricsModal">
+                            <span class="text-3xl mr-3">📈</span>
+                            <div class="flex-1">Les Métriques Kanban</div>
+                        </div>
+                        <div class="card-item" id="openKanbanVsScrumModal">
+                            <span class="text-3xl mr-3">🆚</span>
+                            <div class="flex-1">Kanban vs Scrum</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-t-2 border-[#FF9800] my-12">
+
+            <section id="ci-cd-devops">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#6f42c1]">6. La Chaîne CI/CD et DevOps : L'Automatisation au Service de l'Agilité 🤖</h2>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <p class="mb-6 text-center text-gray-700">L'intégration continue, la livraison continue et le déploiement continu (CI/CD) sont des pratiques clés pour automatiser le cycle de vie du développement logiciel, souvent renforcées par la culture DevOps. ⚙️</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="card-item" id="openCIModal">
+                            <span class="text-3xl mr-3">🔗</span>
+                            <div class="flex-1">Intégration Continue (CI)</div>
+                        </div>
+                        <div class="card-item" id="openCDDeliveryModal">
+                            <span class="text-3xl mr-3">🚚</span>
+                            <div class="flex-1">Livraison Continue (CD)</div>
+                        </div>
+                        <div class="card-item" id="openCDDeploymentModal">
+                            <span class="text-3xl mr-3">🚀</span>
+                            <div class="flex-1">Déploiement Continu (CD)</div>
+                        </div>
+                        <div class="card-item" id="openDevOpsModal">
+                            <span class="text-3xl mr-3">🧑‍🤝‍🧑</span>
+                            <div class="flex-1">DevOps : Culture & Organisation</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-t-2 border-[#FF9800] my-12">
+
+            <section id="team-rules">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#FF6B6B]">7. Les Règles d'Équipe et les Valeurs : L'Humain au Centre 🧡</h2>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <p class="mb-6 text-center text-gray-700">Au-delà des cadres et des outils, l'Agilité repose sur des valeurs humaines fortes et des règles d'équipe claires pour garantir un travail efficace et harmonieux. 🤝</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="card-item" id="openAgileValuesModal">
+                            <span class="text-3xl mr-3">🌟</span>
+                            <div class="flex-1">Valeurs Fondamentales de l'Agile</div>
+                        </div>
+                        <div class="card-item" id="openScrumValuesModal">
+                            <span class="text-3xl mr-3">💖</span>
+                            <div class="flex-1">Valeurs Scrum</div>
+                        </div>
+                        <div class="card-item" id="openCompetencesModal">
+                            <span class="text-3xl mr-3">🧠</span>
+                            <div class="flex-1">Développer ses Compétences</div>
+                        </div>
+                        <div class="card-item" id="openDoRModal">
+                            <span class="text-3xl mr-3">📝</span>
+                            <div class="flex-1">Definition of Ready (DoR)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-t-2 border-[#FF9800] my-12">
+
+            <section id="quiz">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#FF6B6B]">8. Quiz : Testez vos Connaissances sur l'Agilité ! 🧠</h2>
+                <p class="mb-8 text-center text-gray-700">Mettez vos connaissances à l'épreuve avec ce quiz rapide ! Chaque question est chronométrée. Obtenez au moins 80 % de bonnes réponses pour gagner une médaille. Bonne chance ! 🍀</p>
+                
+                <div id="quiz-container" class="bg-white rounded-lg shadow-lg p-6 max-w-2xl mx-auto">
+                    <div id="quiz-start-screen" class="text-center">
+                        <p class="text-lg mb-4">Le quiz contient 15 questions. Vous avez 45 secondes par question. Prêt(e) à relever le défi ?</p>
+                        <button id="start-quiz-btn" class="bg-[#FF9800] hover:bg-[#E65100] text-white font-bold py-2 px-6 rounded-lg shadow-md transition duration-300">Démarrer le Quiz ! 🚀</button>
+                    </div>
+
+                    <div id="quiz-question-screen" class="hidden">
+                        <div class="flex justify-between items-center mb-4">
+                            <p class="text-xl font-bold">Question <span id="current-question-number">1</span> / <span id="total-questions">15</span></p>
+                            <div class="text-2xl font-bold text-[#D32F2F]">Temps: <span id="time-left">45</span>s ⏳</div>
+                        </div>
+                        <p id="quiz-question-text" class="text-lg font-semibold mb-6"></p>
+                        <div id="quiz-options" class="grid grid-cols-1 gap-4">
+                            <!-- Options will be loaded here -->
+                        </div>
+                        <button id="next-question-btn" class="mt-8 w-full bg-[#343a40] hover:bg-[#555555] text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300" disabled>Question Suivante</button>
+                    </div>
+
+                    <div id="quiz-results-screen" class="hidden text-center">
+                        <h3 class="text-2xl font-bold mb-4">Résultats du Quiz 🎉</h3>
+                        <p class="text-xl mb-2">Votre score : <span id="final-score" class="font-bold"></span> / 15</p>
+                        <p id="medal-message" class="text-2xl font-bold mb-6"></p>
+                        <button id="restart-quiz-btn" class="bg-[#FF9800] hover:bg-[#E65100] text-white font-bold py-2 px-6 rounded-lg shadow-md transition duration-300">Recommencer le Quiz ! 🔄</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-12 py-4 text-sm text-gray-500">
+            Mathilde Martine PAISLEY l'énervante énervante 😉
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div id="manifestoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="manifestoModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Le Manifeste Agile 📜</h3>
+            <p class="mb-4 text-gray-700">Publié en février 2001 par 17 passionnés du développement logiciel, le Manifeste Agile est un document fondateur qui propose une alternative aux processus de développement traditionnel "en cascade". Il est basé sur <strong>4 valeurs fondamentales</strong> et <strong>12 principes</strong> qui guident la mentalité Agile :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li><strong>Valeurs :</strong> Prioriser les individus et leurs interactions, les logiciels opérationnels, la collaboration avec les clients, et l'adaptation au changement.</li>
+                <li><strong>Principes :</strong> Satisfaire le client en livrant rapidement et régulièrement de la valeur, accueillir positivement les changements, livrer fréquemment un logiciel fonctionnel, travailler ensemble quotidiennement, faire confiance aux personnes motivées, privilégier le dialogue en face-à-face, mesurer le progrès par le logiciel fonctionnel, maintenir un rythme de développement soutenable, porter attention à l'excellence technique et au design, privilégier la simplicité, faire émerger les meilleures architectures des équipes auto-organisées, et s'adapter régulièrement par la réflexion.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="empirismeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="empirismeModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Processus Empirique (Empirisme) 🔬</h3>
+            <p class="mb-4 text-gray-700">L'empirisme, au cœur de Scrum, signifie travailler de manière <strong>factuelle</strong>, basée sur l'<strong>expérience</strong> et les <strong>observations de la réalité</strong>, plutôt que sur des suppositions. La prise de décision repose sur l'observation, l'expérience et les expérimentations. Il repose sur 3 piliers :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li><strong>Transparence :</strong> Assurer une compréhension commune du travail, utiliser une terminologie partagée, et communiquer ouvertement les bonnes et mauvaises nouvelles. Cela favorise la confiance.</li>
+                <li><strong>Inspection :</strong> Évaluer régulièrement le travail effectué, les processus, les aspects humains et les pratiques pour détecter les écarts. Cette évaluation interne (rétrospection) est une opportunité de développement pour l'équipe.</li>
+                <li><strong>Adaptation :</strong> Ajuster et améliorer les processus en fonction des informations et des résultats obtenus. C'est le processus d'amélioration continue qui doit être effectué le plus rapidement possible pour minimiser les écarts.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="productOwnerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="productOwnerModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#6f42c1]">Product Owner 👑</h3>
+            <p class="mb-4 text-gray-700">Le Product Owner (PO) est le <strong>représentant du client final ou de l'utilisateur</strong> et est responsable de <strong>maximiser la valeur</strong> du produit résultant du travail de l'équipe Scrum. C'est une seule personne, même s'il représente de nombreuses parties prenantes. Ses responsabilités incluent :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li>Déterminer et communiquer la <strong>vision et l'objectif du produit</strong>.</li>
+                <li>Prendre la responsabilité ultime du <strong>Product Backlog</strong> (liste des fonctionnalités) et l'organiser constamment par priorité.</li>
+                <li>Déterminer quelles fonctionnalités sont incluses dans le prochain incrément et/ou la prochaine date de livraison.</li>
+                <li>Affiner la liste des fonctionnalités et fournir les <strong>éclaircissements</strong> nécessaires à l'équipe de développement.</li>
+                <li>Collaborer à la gestion d'un portefeuille de produits et prendre en compte les feedbacks des utilisateurs.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="scrumMasterModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="scrumMasterModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#6f42c1]">Scrum Master 🛡️</h3>
+            <p class="mb-4 text-gray-700">Le Scrum Master est le <strong>facilitateur</strong> et le <strong>coach</strong> de l'équipe Scrum. Il est responsable de la mise en place et de l'efficacité du cadre Scrum, agissant comme un véritable leader au service de l'équipe et de l'organisation. Ses missions sont :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li>Éduquer et guider l'équipe (Product Owner et développeurs) dans la <strong>méthodologie Scrum</strong>.</li>
+                <li><strong>Protéger l'équipe</strong> des interférences externes et des distractions.</li>
+                <li><strong>Régler ou faciliter la résolution des problèmes</strong> et des obstacles qui freinent l'équipe.</li>
+                <li>Assurer l'<strong>efficacité</strong> des événements Scrum en veillant à leur finalité et au respect des rôles.</li>
+                <li>Maintenir la transparence et résoudre les différends au sein de l'équipe.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="developersModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="developersModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#6f42c1]">Développeurs 👨‍💻</h3>
+            <p class="mb-4 text-gray-700">Les Développeurs sont les membres de l'équipe Scrum qui <strong>créent le produit</strong>. Idéalement composée de 3 à 6 personnes, l'équipe est <strong>pluridisciplinaire</strong> (architecture, analyse, conception, tests, etc.) et <strong>auto-organisée</strong>. Leurs responsabilités incluent :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li><strong>Développer</strong> la solution technique de manière incrémentale.</li>
+                <li><strong>Estimer</strong> les éléments du Product Backlog.</li>
+                <li>Contribuer à la <strong>construction du Backlog</strong> (fonctionnel et technique, y compris la dette technique).</li>
+                <li>Assurer la <strong>qualité</strong> et le bon fonctionnement de l'incrément en évitant le multitâche.</li>
+                <li>S'auto-organiser pour livrer le Backlog avec l'aide du Scrum Master.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="stakeholdersModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="stakeholdersModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#6f42c1]">Parties Prenantes (Stakeholders) 👥</h3>
+            <p class="mb-4 text-gray-700">Une Partie Prenante est toute personne intéressée par le résultat obtenu par l'équipe (clients, utilisateurs, sponsors, marketing, managers, infrastructure, qualité, autres équipes, etc.). Elles font partie de l'écosystème Scrum et leur rôle est de :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li><strong>Supporter</strong> l'équipe et faciliter la résolution des problèmes.</li>
+                <li>Rendre leurs <strong>expériences et expertises disponibles</strong> pour alimenter l'équipe en connaissances.</li>
+                <li>Contribuer à la <strong>construction du Backlog</strong> en exprimant leurs besoins et leurs attentes.</li>
+                <li>Fournir du <strong>feedback continu</strong> sur le produit, notamment lors de la Sprint Review.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="dailyScrumModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="dailyScrumModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Daily Scrum 🗓️</h3>
+            <p class="mb-4 text-gray-700">Le Daily Scrum est une réunion quotidienne de <strong>15 minutes</strong> pour l'équipe de développement. Elle a lieu à la même heure et au même endroit, idéalement devant le Scrum Board. Les participants (y compris le PO ou SM s'ils travaillent activement sur le sprint backlog) répondent à 3 questions clés :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li>Qu'as-tu fait hier ?</li>
+                <li>Que vas-tu faire aujourd'hui ?</li>
+                <li>Y a-t-il un obstacle qui te freine ?</li>
+            </ul>
+            <p class="mt-4 text-gray-700">Cette cérémonie permet de <strong>coordonner</strong> le travail, d'identifier les problèmes, d'éviter les doublons et de renouveler l'engagement de l'équipe. Le Scrum Master veille à ce que la discussion reste focalisée et ne dérive pas.</p>
+        </div>
+    </div>
+
+    <div id="sprintPlanningModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="sprintPlanningModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Sprint Planning 📋</h3>
+            <p class="mb-4 text-gray-700">Le Sprint Planning est la réunion où l'équipe Scrum et le Product Owner définissent le <strong>QUOI</strong> (les User Stories à réaliser) et le <strong>POURQUOI</strong> (l'objectif) du sprint. Il est primordial que l'engagement de l'équipe soit réaliste. Les objectifs sont :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li>Déterminer le <strong>but à atteindre pour le sprint</strong>.</li>
+                <li>Prioriser les User Stories, anomalies ou items techniques à accomplir.</li>
+                <li>Confirmer la <strong>durée du sprint</strong> et la date précise de la démonstration de fin de sprint.</li>
+                <li>Définir la <strong>capacité de l'équipe</strong> et produire le Sprint Backlog en fonction des points estimés et de la vélocité.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">Une préparation en amont avec les parties prenantes peut être utile pour confirmer les priorités.</p>
+        </div>
+    </div>
+
+    <div id="sprintReviewModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="sprintReviewModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Sprint Review 📈</h3>
+            <p class="mb-4 text-gray-700">La Sprint Review est une réunion de <strong>démonstration</strong> en fin de sprint (maximum 4h pour un sprint de 4 semaines, proportionnel à la durée du sprint). L'équipe Scrum présente ce qu'elle a accompli (l'incrément, potentiellement publiable en production) aux parties prenantes et aux clients. C'est un moment crucial pour :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li>Obtenir du <strong>feedback direct</strong> sur les nouvelles fonctionnalités et la qualité de l'artefact livré.</li>
+                <li>Évaluer la <strong>qualité de l'artefact livré</strong> et adapter la vision du produit et les priorités futures.</li>
+                <li>Permettre au Product Owner de revoir la vision du produit et les opportunités de marché avec l'équipe et les stakeholders.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">Ce n'est pas seulement une démo, mais une <strong>introspection</strong> sur l'artefact livré, où les changements sont accueillis positivement.</p>
+        </div>
+    </div>
+
+    <div id="retrospectiveModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="retrospectiveModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Sprint Retrospective 🔄</h3>
+            <p class="mb-4 text-gray-700">La Sprint Retrospective est la dernière réunion d'un sprint, où l'équipe réfléchit à son travail et identifie les moyens de s'améliorer. Elle est souvent menée sous le format "start-stop-continue" :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li><strong>Commencer à faire :</strong> Nouvelles pratiques ou activités à adopter.</li>
+                <li><strong>Arrêter de faire :</strong> Pratiques inefficaces ou obstacles à abandonner.</li>
+                <li><strong>Continuer à faire :</strong> Bonnes pratiques à maintenir et à renforcer.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">L'objectif est l'<strong>amélioration continue</strong> de l'équipe et de ses processus. Le développeur est encouragé à préparer sa réflexion en amont et à être constructif dans ses propositions.</p>
+        </div>
+    </div>
+
+    <div id="planningPokerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="planningPokerModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Estimer avec le Planning Poker 🃏</h3>
+            <p class="mb-4 text-gray-700">Le Planning Poker est un atelier d'estimation collaboratif où l'équipe de développement estime la <strong>complexité</strong> des User Stories en <strong>Story Points</strong> (points de valeur tenant compte de la complexité, incertitude, périmètre, risque et effort). Il utilise la suite de Fibonacci (1, 2, 3, 5, 8, 13, etc.).</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li>Le Product Owner présente une User Story, l'équipe pose des questions pour clarifier le besoin.</li>
+                <li>Chaque membre estime en secret, puis révèle son estimation simultanément pour éviter l'influence.</li>
+                <li>Les écarts sont discutés pour mettre en évidence les différentes perspectives et complexités.</li>
+                <li>L'équipe vote à nouveau jusqu'à trouver un accord sur la valeur de complexité.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">Cette méthode favorise une <strong>estimation collective et transparente</strong>, et aide à calculer la <strong>vélocité moyenne</strong> de l'équipe pour une planification plus fiable.</p>
+        </div>
+    </div>
+
+    <div id="productBacklogModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="productBacklogModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#6f42c1]">Product Backlog 📦</h3>
+            <p class="mb-4 text-gray-700">Le Product Backlog est la <strong>liste unique et priorisée</strong> de toutes les exigences (appelées "items du backlog de produit") pour le produit. Il est géré par le Product Owner et évolue constamment en fonction des exigences, opportunités de marché et priorités. Il n'y a qu'un seul Product Backlog. Les éléments sont décrits sous forme de User Stories ("En tant que X, je souhaite Y afin de Z") et suivent la méthodologie <strong>DEEP (Detailed, Estimated, Emergent, Prioritized)</strong>. Il contient des fonctionnalités, des défauts/bugs et des stories techniques.</p>
+            <p class="mt-4 text-gray-700">**Exemple DEEP :**</p>
+            <ul class="list-disc list-inside space-y-1 text-gray-600">
+                <li><strong>Detailed :</strong> Les stories en haut du backlog sont très détaillées (pour le prochain sprint), celles plus bas sont plus générales.</li>
+                <li><strong>Estimated :</strong> Tous les éléments sont estimés (plus précisément en haut, moins précisément en bas).</li>
+                <li><strong>Emergent :</strong> Le backlog n'est pas statique ; il évolue avec les nouvelles informations et connaissances.</li>
+                <li><strong>Prioritized :</strong> Les éléments les plus prioritaires (et de plus grande valeur) sont en haut de la liste.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="sprintBacklogModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="sprintBacklogModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#6f42c1]">Sprint Backlog 📝</h3>
+            <p class="mb-4 text-gray-700">Le Sprint Backlog est un <strong>sous-ensemble du Product Backlog</strong>, représentant les éléments que l'équipe de développement prévoit d'accomplir pendant un sprint spécifique. C'est une image en temps réel du travail à faire pour atteindre l'objectif du sprint. L'équipe de développement est consultée pour décider de l'objectif et des User Stories spécifiques. Les dates de livraison des versions peuvent être définies à partir de ces itérations.</p>
+            <p class="mt-4 text-gray-700">Le Sprint Backlog est un plan par et pour les développeurs, qui gèrent également la visualisation du flux de travail au sein du sprint.</p>
+        </div>
+    </div>
+
+    <div id="incrementModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="incrementModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#6f42c1]">Incrément ➕</h3>
+            <p class="mb-4 text-gray-700">L'Incrément est la <strong>finalité d'un cycle de développement</strong> (un sprint) : une nouvelle version du produit, <strong>testée, utilisable</strong> et potentiellement livrable en production. Chaque incrément doit passer plusieurs étapes de validation (en plus du développement) pour garantir sa qualité et son bon fonctionnement. Il peut être livré avant la fin du sprint si l'équipe et les parties prenantes sont d'accord.</p>
+            <p class="mt-4 text-gray-700">**Exemple :** À la fin du Sprint 1, l'équipe a développé et testé une fonctionnalité de connexion. Cet incrément est utilisable et peut être mis en production si le Product Owner le décide, même si le produit final n'est pas complet.</p>
+        </div>
+    </div>
+
+    <div id="doDModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="doDModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#6f42c1]">Definition of Done (DoD) ✅</h3>
+            <p class="mb-4 text-gray-700">La Definition of Done (DoD) est un <strong>ensemble de règles</strong> ou de tâches que l'équipe Scrum doit impérativement réaliser et valider pour qu'une User Story soit considérée comme "terminée" et potentiellement livrable. Elle garantit la <strong>qualité</strong> et la <strong>conformité</strong> de l'incrément. La DoD doit s'adapter à la situation du projet et inclut généralement :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li>Revue de code effectuée.</li>
+                <li>Tests unitaires et d'intégration passés avec succès.</li>
+                <li>Documentation technique et utilisateur mise à jour.</li>
+                <li>Application des règles de codage et de gestion de configuration.</li>
+                <li>Tests fonctionnels validés.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">**Exemple de règle concrète :** "Le code a été revu et approuvé par un pair", "Tous les tests unitaires sont verts", "Le manuel utilisateur a été mis à jour pour cette fonctionnalité".</p>
+        </div>
+    </div>
+
+    <div id="kanbanIntroModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="kanbanIntroModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Introduction à Kanban 💡</h3>
+            <p class="mb-4 text-gray-700">Kanban, signifiant "signal visuel" en japonais, est une méthode Agile issue du <strong>Lean Manufacturing</strong> (Toyota), visant à maximiser la production en minimisant les pertes. Son objectif est d'<strong>optimiser les flux de valeur</strong> grâce à une visualisation de contrôle de la production ("Just In Time"). Le Kanban permet de contrôler ce qui est produit, en quelle quantité et à quel moment via un <strong>flux tiré</strong> (pull system). Il est très flexible, s'adapte aux objectifs changeants et est utile pour les équipes ayant une maturité élevée en Scrum.</p>
+            <p class="mt-4 text-gray-700">**Exemple :** Un tableau Kanban avec des colonnes "À faire", "En cours", "Terminé". Chaque tâche est une carte qui se déplace de colonne en colonne, rendant le flux de travail visible à tous.</p>
+            <p class="mt-4 text-gray-700">**Justification :** La visualisation permet de repérer les goulots d'étranglement, d'optimiser le flux et de s'adapter rapidement aux changements de priorités, augmentant ainsi l'efficacité de l'équipe.</p>
+        </div>
+    </div>
+
+    <div id="wipModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="wipModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Limiter le Work In Progress (WIP) 🚧</h3>
+            <p class="mb-4 text-gray-700">Limiter le WIP (travail en cours) consiste à définir un <strong>seuil maximal</strong> pour le nombre d'éléments de travail démarrés et non terminés à un instant T. Cette pratique est essentielle pour :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li>Éviter la surcharge de l'équipe et la création de goulots d'étranglement.</li>
+                <li>Favoriser la <strong>concentration</strong> sur les tâches en cours et améliorer la <strong>qualité</strong>.</li>
+                <li>Transformer un système "poussé" (push) en un système "tiré" (pull), où les nouvelles tâches ne commencent que lorsque le travail en cours est terminé.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">**Exemple :** Si la colonne "Développement en cours" a une limite de WIP de 3, cela signifie que les développeurs ne peuvent pas commencer une 4ème tâche tant qu'une des 3 tâches en cours n'est pas terminée et passée à l'étape suivante.</p>
+            <p class="mt-4 text-gray-700">**Justification :** Cette limitation force l'équipe à se concentrer sur la finalisation des tâches avant d'en commencer de nouvelles, réduisant le travail partiellement achevé et améliorant le délai de livraison. Cela se traduit par un meilleur délai de livraison, une meilleure qualité et un taux de livraison plus élevé, tout en favorisant l'autogestion et la collaboration de l'équipe.</p>
+        </div>
+    </div>
+
+    <div id="kanbanMetricsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="kanbanMetricsModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Les Métriques Kanban 📈</h3>
+            <p class="mb-4 text-gray-700">Les métriques Kanban sont utilisées pour valider un workflow fluide, avoir de la prévisibilité, garantir un fonctionnement optimal et favoriser l'amélioration continue. Elles peuvent être intégrées au Scrum Board :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li><strong>Work In Progress (WIP) :</strong> Le nombre d'éléments de travail démarrés et non terminés. C'est un indicateur de la charge de travail actuelle de l'équipe.</li>
+                <li><strong>Temps de Cycle (Cycle Time) :</strong> Le temps passé sur un élément de travail depuis son commencement jusqu'à ce qu'il soit terminé. Il mesure l'efficacité du processus de production.</li>
+                <li><strong>Délai d'Exécution (Lead Time) :</strong> Le temps requis entre la création de l'élément de travail (quand le client exprime le besoin) jusqu'à ce qu'il soit terminé et livré. C'est une mesure de la réactivité globale du système.</li>
+                <li><strong>Âge de l'Élément de Travail :</strong> Le temps écoulé entre le démarrage d'un élément et le moment présent, tant qu'il est "en cours". Un âge élevé peut signaler un blocage.</li>
+                <li><strong>Débit (Throughput) :</strong> Le nombre d'éléments terminés dans une période donnée. C'est l'équivalent de la vélocité en Scrum et mesure la capacité de livraison de l'équipe.</li>
+                <li><strong>Niveau de Service Attendu (SLE) :</strong> Une prévision du temps nécessaire à un élément de travail pour parcourir l'entièreté du workflow, basée sur l'historique du temps de cycle.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">**Exemple de SLE :** "75% des éléments de travail devraient être terminés en 8 jours ou moins."</p>
+            <p class="mt-4 text-gray-700">**Justification :** Ces métriques fournissent des données objectives pour l'inspection et l'adaptation, permettant à l'équipe de s'améliorer continuellement et au Product Owner de prévoir les livraisons.</p>
+        </div>
+    </div>
+
+    <div id="kanbanVsScrumModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="kanbanVsScrumModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Kanban vs Scrum 🆚</h3>
+            <p class="mb-4 text-gray-700">Bien que complémentaires, Kanban et Scrum ont des différences clés, mais peuvent être mélangés :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li><strong>Rythme :</strong> Scrum utilise des sprints à durée fixe (ex: 2 semaines) ; Kanban est un flux continu sans itérations fixes.</li>
+                <li><strong>Engagement :</strong> Scrum s'engage sur un objectif de sprint ; Kanban s'engage à ce que tous les items en cours soient terminés.</li>
+                <li><strong>Rôles :</strong> Scrum a des rôles définis (PO, SM, Devs) ; Kanban est plus flexible sur les rôles.</li>
+                <li><strong>Changement :</strong> Scrum accueille le changement à chaque sprint ; Kanban accueille le changement à tout moment si le WIP le permet.</li>
+                <li><strong>Estimation :</strong> Scrum utilise les Story Points ; Kanban se base sur le Débit moyen pour la planification.</li>
+                <li><strong>Événements :</strong> Kanban a des événements proches de Scrum (Daily, Rétrospective) mais pas de Sprint Review fixe.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">**Exemple de mélange :** Une équipe Scrum peut adopter la pratique Kanban de limiter le WIP pour éviter la surcharge, ou livrer une fonctionnalité dès qu'elle est terminée, même avant la fin du sprint, pour maximiser la valeur livrée au client.</p>
+            <p class="mt-4 text-gray-700">**Justification :** Mélanger les deux permet de bénéficier de la structure de Scrum et de la flexibilité et de l'optimisation des flux de Kanban, créant une approche hybride adaptée aux besoins spécifiques de l'équipe et du projet.</p>
+        </div>
+    </div>
+
+    <div id="ciModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="ciModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#6f42c1]">Intégration Continue (CI) 🔗</h3>
+            <p class="mb-4 text-gray-700">L'Intégration Continue (CI) vise à intégrer les développements au fil de l'eau, et non plus l'ensemble en fin de lot. Elle contribue à l'apprentissage continu en détectant les régressions ou anomalies au plus tôt. Elle est orchestrée par des outils qui automatisent :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li>Les fusions de code (opérations de "merge").</li>
+                <li>La production d'un exécutable (opération de "build").</li>
+                <li>Le déploiement sur un serveur d'intégration pour les tests.</li>
+                <li>Les tests automatiques et les analyses de code pour réduire la dette technique.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">**Exemple d'outil :** Jenkins, Bamboo, GitLab CI (orchestrateurs) ; SonarQube (analyse de code).</p>
+            <p class="mt-4 text-gray-700">**Justification :** La CI permet de prendre connaissance du code développé et des éventuelles régressions ou anomalies au plus tôt, améliorant la qualité du code et réduisant l'effort de maintenance à long terme. Elle réduit la dette technique en identifiant les mauvaises pratiques dès la première intégration.</p>
+        </div>
+    </div>
+
+    <div id="cdDeliveryModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="cdDeliveryModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#6f42c1]">Livraison Continue (CD) 🚚</h3>
+            <p class="mb-4 text-gray-700">La Livraison Continue (CD) est l'étape qui permet d'installer la solution sur un environnement intermédiaire (hors production) de manière automatisée. Cette automatisation réduit les ressources humaines et les risques d'erreurs. Elle s'appuie sur le concept fondamental de l'<strong>Infrastructure as Code (IaC)</strong> :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li>L'infrastructure (toute la partie physique de l'informatique : serveurs, réseau) devient du logiciel, rendue possible par la virtualisation.</li>
+                <li>Cela permet d'automatiser l'installation et le paramétrage des environnements sans intervention physique.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">**Exemple :** Utiliser des outils comme Docker pour obtenir des images de serveurs "propres" contenant tous les composants nécessaires, sur lesquelles la solution est installée automatiquement. Des garde-fous sont mis en place pour que les étapes ne s'enchaînent pas sans vérification (ex: ne pas installer si des warnings sont remontés).</p>
+            <p class="mt-4 text-gray-700">**Justification :** L'automatisation de la livraison garantit des déploiements reproductibles, fiables et plus rapides, réduisant les erreurs manuelles et les délais de mise sur le marché. L'IaC assure que les environnements sont cohérents et faciles à recréer.</p>
+        </div>
+    </div>
+
+    <div id="cdDeploymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="cdDeploymentModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#6f42c1]">Déploiement Continu (CD) 🚀</h3>
+            <p class="mb-4 text-gray-700">Le Déploiement Continu (CD) vient compléter la chaîne automatisée en réalisant la mise en production, c'est-à-dire en rendant la solution disponible aux clients et utilisateurs finaux. Il se distingue de la livraison par son impact direct sur l'environnement de production. Ce déploiement doit impérativement tenir compte de :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li>La <strong>continuité du service :</strong> Le produit doit rester utilisable pendant l'installation en production, sans coupure.</li>
+                <li>L'<strong>intégrité des données de production :</strong> L'installation ne doit pas dégrader les données des utilisateurs finaux.</li>
+                <li>La gestion des interruptions de service : Identifier les sessions actives, informer des coupures et réouvertures si nécessaire (bien que l'objectif soit de les éviter).</li>
+            </ul>
+            <p class="mt-4 text-gray-700">**Exemple :** Un nouveau code est automatiquement déployé sur les serveurs de production après avoir passé tous les tests, sans intervention humaine pour le lancement final.</p>
+            <p class="mt-4 text-gray-700">**Justification :** Le déploiement continu permet une mise à disposition ultra-rapide des nouvelles fonctionnalités aux utilisateurs, réduisant le "time-to-market" et maximisant la valeur livrée. Il élimine les risques d'erreurs manuelles lors des déploiements critiques.</p>
+        </div>
+    </div>
+
+    <div id="devOpsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="devOpsModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#6f42c1]">DevOps : Culture & Organisation 🧑‍🤝‍🧑</h3>
+            <p class="mb-4 text-gray-700">DevOps est la contraction de "Development" et "Operations", visant à unifier ces deux fonctions qui entretenaient traditionnellement une relation client-fournisseur. C'est un changement <strong>culturel</strong> et <strong>organisationnel</strong> majeur qui a pour impact de :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li>Mettre en œuvre la même dynamique Agile sur l'ensemble de l'équipe, y compris les opérations.</li>
+                <li>Favoriser la <strong>collaboration</strong> et la <strong>communication</strong> entre développeurs et opérationnels, brisant les silos.</li>
+                <li>Intégrer un "technicien DevOps" à la Scrum Team, responsable des outils CI/CD et du coaching de l'équipe sur leur utilisation.</li>
+                <li>Améliorer la qualité et l'innovation sur l'ensemble de la chaîne de valeur, en se souciant de l'opérationnel dès le développement.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">**Exemple :** Un développeur se soucie de l'impact de son code sur l'environnement de production, et un opérationnel s'intéresse aux possibilités d'amélioration du code. Le technicien DevOps aide à définir "qui fait quoi" avec les outils CI/CD.</p>
+            <p class="mt-4 text-gray-700">**Justification :</strong> L'objectif est d'accélérer le cycle de livraison logicielle en brisant les barrières, en augmentant la fiabilité et en favorisant une responsabilité partagée sur le produit, de sa conception à son exploitation.</p>
+        </div>
+    </div>
+
+    <div id="agileValuesModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="agileValuesModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Valeurs Fondamentales de l'Agile 🌟</h3>
+            <p class="mb-4 text-gray-700">Le Manifeste Agile, publié en 2001, est basé sur <strong>4 valeurs fondamentales</strong> qui privilégient :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li><strong>Les individus et leurs interactions</strong> plus que les processus et les outils. L'équipe soudée et la communication (ex: pair programming, échanges directs) sont primordiales.</li>
+                <li>Des <strong>logiciels opérationnels</strong> plus qu'une documentation exhaustive. Le produit fonctionnel est la priorité. La documentation est utile mais ne doit pas devenir un frein. Le code lui-même doit être bien commenté.</li>
+                <li>La <strong>collaboration avec les clients</strong> plus que la négociation contractuelle. Le client est impliqué, collabore avec l'équipe et fournit un feedback continu sur l'adaptation du produit à ses attentes.</li>
+                <li>L'<strong>adaptation au changement</strong> plus que le suivi d'un plan. La planification initiale et la structure du logiciel doivent être flexibles pour permettre l'évolution de la demande du client tout au long du projet.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">Ces valeurs sont la philosophie et la mentalité de l'Agilité, plaçant le client au centre des priorités et favorisant l'adaptabilité constante.</p>
+        </div>
+    </div>
+
+    <div id="scrumValuesModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="scrumValuesModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Valeurs Scrum 💖</h3>
+            <p class="mb-4 text-gray-700">Le cadre Scrum est basé sur <strong>5 valeurs fondamentales</strong> qui apportent une direction au travail, au comportement et aux actions de l'équipe, et servent l'empirisme :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li><strong>Engagement :</strong> Se dédier à l'atteinte des objectifs du sprint et du produit, en respectant les engagements validés. Cela implique un effort durable et un dévouement à la cause collective.</li>
+                <li><strong>Concentration :</strong> Se focaliser sur les aspects les plus importants du sprint, sans se laisser distraire par des demandes externes, pour maximiser la valeur et apprendre du présent pour les travaux futurs.</li>
+                <li><strong>Ouverture :</strong> Être transparent et honnête sur le travail, les progrès, les apprentissages et les problèmes. Être ouvert aux autres (collaborer sur toutes les disciplines) et aux changements (voir le changement comme une source d'inspiration).</li>
+                <li><strong>Respect :</strong> Respecter les personnes, leurs expériences, leurs opinions différentes, leurs compétences, et le fait que les clients puissent changer d'avis. Se considérer d'égal à égal au sein de l'équipe.</li>
+                <li><strong>Courage :</strong> Agir dans l'incertitude, admettre que les spécifications ne sont jamais parfaites, voir le changement comme une source d'inspiration, et promouvoir l'empirisme. Cela signifie aussi être ambitieux dans les estimations et ne pas céder à la facilité.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">Ces valeurs sont essentielles pour bâtir une équipe performante, transparente et résiliente face aux défis complexes.</p>
+        </div>
+    </div>
+
+    <div id="competencesModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="competencesModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Développer ses Compétences 🧠</h3>
+            <p class="mb-4 text-gray-700">Développer de nouvelles compétences est crucial pour une équipe Scrum afin de :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li><strong>Équilibrer la charge de travail :</strong> Les compétences secondaires (ex: un développeur Front qui apprend le Back) permettent de suppléer un collègue et d'éviter les goulots d'étranglement.</li>
+                <li><strong>Augmenter la capacité de l'équipe :</strong> Rendre l'équipe plus polyvalente et autonome pour traiter tous les sujets du backlog, augmentant ainsi sa capacité globale.</li>
+                <li><strong>Fluidifier le processus :</strong> En développant des compétences en amont ou en aval du développement (ex: un développeur qui apprend à faire des tests ou à rédiger des User Stories), cela réduit les dépendances et accélère le flux.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">C'est une manifestation des valeurs d'<strong>engagement</strong> (s'engager dans l'atteinte des objectifs) et d'<strong>ouverture</strong> (au travail et aux challenges), en restant concentré sur les objectifs du projet et en améliorant ses compétences à son profit.</p>
+        </div>
+    </div>
+
+    <div id="doRModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal-id="doRModal">&times;</span>
+            <h3 class="text-2xl font-semibold mb-4 text-center text-[#FF6B6B]">Definition of Ready (DoR) 📝</h3>
+            <p class="mb-4 text-gray-700">La Definition of Ready (DoR) est un <strong>contrat</strong> par consensus entre le Product Owner et l'équipe de développement. Elle définit les critères qu'une User Story doit impérativement remplir pour être considérée comme "prête" à être développée. Une bonne DoR assure :</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                <li>La <strong>clarté</strong> et la <strong>précision</strong> de la User Story, permettant un développement sans difficulté particulière.</li>
+                <li>L'<strong>absence de blocages</strong> majeurs identifiés en amont du Sprint Planning.</li>
+                <li>La <strong>fiabilité des estimations</strong> lors du Sprint Planning, pour une meilleure prédictibilité de la feuille de route.</li>
+            </ul>
+            <p class="mt-4 text-gray-700">**Exemple :** Une User Story est "Ready" si elle est "testable", "estimable", "comprise par l'équipe", et "priorisée".</p>
+            <p class="mt-4 text-gray-700">Le développeur a un rôle clé pour expliquer ses besoins dans la rédaction des US et s'assurer que les US respectent la DoR. Si une difficulté est inévitable, elle peut être gérée via un "spike" (pic technique) pour explorer des solutions et fiabiliser l'estimation.</p>
+        </div>
+    </div>
+
+    <script>
+        // Utilisation d'un drapeau global pour s'assurer que le script n'est exécuté qu'une seule fois
+        if (!window.agileInfographicInitialized) {
+            window.agileInfographicInitialized = true;
+
+            // Palette de couleurs chaudes pour l'Agilité
+            const agilePalette = ['#FF6B6B', '#FFD166', '#FF9800', '#343a40', '#6f42c1', '#A7F3D0', '#D32F2F']; 
+
+            function wrapLabel(str) {
+                const maxLength = 16;
+                if (str.length <= maxLength) {
+                    return str;
+                }
+                const words = str.split(' ');
+                let lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            }
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+
+            // Chart pour la Structure d'une Équipe Scrum (fictive)
+            // Initialisation du graphique déplacée à l'intérieur de DOMContentLoaded
+            let employeeChartInstance = null; // Déclarer la variable pour l'instance du graphique
+
+            // Fonctions pour ouvrir/fermer les modales
+            function openModal(modalId) {
+                const modalElement = document.getElementById(modalId);
+                if (modalElement) {
+                    modalElement.style.display = "flex";
+                } else {
+                    console.error("Modal element not found for ID:", modalId);
+                }
+            }
+
+            function closeModal(modalId) {
+                const modalElement = document.getElementById(modalId);
+                if (modalElement) {
+                    modalElement.style.display = "none";
+                } else {
+                    console.error("Modal element not found for ID:", modalId);
+                }
+            }
+
+            // Attachement des événements après le chargement du DOM
+            document.addEventListener('DOMContentLoaded', () => {
+                // Initialisation du graphique employeeChart ici
+                const employeeCtx = document.getElementById('employeeChart');
+                if (employeeCtx && employeeCtx instanceof HTMLCanvasElement) { // Plus robuste : vérifier que c'est bien un canvas
+                    employeeChartInstance = new Chart(employeeCtx.getContext('2d'), {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Développeurs', 'Product Owner', 'Scrum Master'].map(wrapLabel),
+                            datasets: [{
+                                label: 'Composition Équipe Scrum',
+                                data: [70, 20, 10], // Fictional data: 70% Devs, 20% PO, 10% SM
+                                backgroundColor: [agilePalette[0], agilePalette[4], agilePalette[2]], // Red, Purple, Orange
+                                borderColor: '#FFFFFF',
+                                borderWidth: 2
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: 'top',
+                                    labels: {
+                                        generateLabels: function(chart) {
+                                            const data = chart.data;
+                                            if (data.labels.length && data.datasets.length) {
+                                                const meta = chart.getDatasetMeta(0);
+                                                return data.labels.map(function(label, i) {
+                                                    const dataset = data.datasets[0];
+                                                    return {
+                                                        text: label,
+                                                        fillStyle: dataset.backgroundColor[i],
+                                                        strokeStyle: '#FFFFFF',
+                                                        lineWidth: 2,
+                                                        hidden: meta.data[i] ? meta.data[i].hidden : false,
+                                                        index: i
+                                                    };
+                                                });
+                                            }
+                                            return [];
+                                        }
+                                    }
+                                },
+                                tooltip: {
+                                    callbacks: {
+                                        title: tooltipTitleCallback,
+                                        label: function(context) {
+                                            let label = context.label || '';
+                                            if (label) {
+                                                label += ': ';
+                                            }
+                                            if (context.parsed) {
+                                                const total = context.dataset.data.reduce((sum, val) => sum + val, 0);
+                                                const percentage = ((context.parsed / total) * 100).toFixed(1) + '%';
+                                                label += percentage;
+                                            }
+                                            return label;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                } else {
+                    console.error("Canvas element with ID 'employeeChart' not found or is not a canvas element.");
+                }
+
+
+                // Modals for various sections
+                const allModalTriggers = document.querySelectorAll('.card-item, .path-step, [id^="open"]');
+                allModalTriggers.forEach(item => {
+                    item.addEventListener('click', function() {
+                        let modalId = this.id;
+                        if (modalId.startsWith('open')) {
+                            modalId = modalId.replace('open', '');
+                            modalId = modalId.charAt(0).toLowerCase() + modalId.slice(1);
+                        }
+                        if (!modalId.endsWith('Modal')) {
+                            modalId += 'Modal';
+                        }
+                        openModal(modalId);
+                    });
+                });
+
+                // Close buttons for all modals
+                const closeButtons = document.querySelectorAll('.close-button');
+                closeButtons.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const modalId = btn.dataset.modalId;
+                        closeModal(modalId);
+                    });
+                });
+
+                // Close modal when clicking outside
+                window.addEventListener('click', function(event) {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        if (event.target == modal) {
+                            modal.style.display = "none";
+                        }
+                    });
+                });
+
+                // Logique du Quiz
+                const quizQuestions = [
+                    {
+                        question: "En quelle année le Manifeste Agile a-t-il été publié pour la première fois ?",
+                        options: ["a) 1995", "b) 2001", "c) 2005", "d) 2010"],
+                        answer: "b) 2001"
+                    },
+                    {
+                        question: "Combien de valeurs fondamentales le Manifeste Agile met-il en avant ?",
+                        options: ["a) 3", "b) 4", "c) 5", "d) 12"],
+                        answer: "b) 4"
+                    },
+                    {
+                        question: "Les 3 piliers de l'empirisme sont :",
+                        options: ["a) Planification, Exécution, Contrôle", "b) Transparence, Inspection, Adaptation", "c) Conception, Développement, Test", "d) Analyse, Design, Implémentation"],
+                        answer: "b) Transparence, Inspection, Adaptation"
+                    },
+                    {
+                        question: "Quel rôle Scrum est responsable de maximiser la valeur du produit ?",
+                        options: ["a) Scrum Master", "b) Développeur", "c) Product Owner", "d) Stakeholder"],
+                        answer: "c) Product Owner"
+                    },
+                    {
+                        question: "Quelle est la durée recommandée pour un Daily Scrum ?",
+                        options: ["a) 30 minutes", "b) 1 heure", "c) 15 minutes", "d) Aucune limite de temps"],
+                        answer: "c) 15 minutes"
+                    },
+                    {
+                        question: "Quel artefact Scrum est une liste priorisée de toutes les exigences du produit ?",
+                        options: ["a) Sprint Backlog", "b) Incrément", "c) Product Backlog", "d) Burndown Chart"],
+                        answer: "c) Product Backlog"
+                    },
+                    {
+                        question: "Quel principe Kanban consiste à limiter le nombre d'éléments de travail en cours ?",
+                        options: ["a) Visualisation du workflow", "b) Limiter le WIP", "c) Gestion active des éléments", "d) Boucle de rétroaction"],
+                        answer: "b) Limiter le WIP"
+                    },
+                    {
+                        question: "Le Débit (Throughput) en Kanban mesure :",
+                        options: ["a) Le temps passé sur une tâche", "b) Le nombre de tâches commencées", "c) Le nombre d'éléments terminés sur une période donnée", "d) L'âge des éléments de travail"],
+                        answer: "c) Le nombre d'éléments terminés sur une période donnée"
+                    },
+                    {
+                        question: "Laquelle de ces pratiques fait partie de l'Intégration Continue (CI) ?",
+                        options: ["a) Déploiement en production automatisé", "b) Intégration fréquente du code et tests automatisés", "c) Gestion des serveurs physiques", "d) Négociation contractuelle avec le client"],
+                        answer: "b) Intégration fréquente du code et tests automatisés"
+                    },
+                    {
+                        question: "DevOps est avant tout un changement :",
+                        options: ["a) D'outils seulement", "b) Culturel et organisationnel", "c) De langage de programmation", "d) De structure hiérarchique"],
+                        answer: "b) Culturel et organisationnel"
+                    },
+                    {
+                        question: "La Definition of Done (DoD) est utilisée pour :",
+                        options: ["a) Estimer les User Stories", "b) Définir les critères pour qu'une User Story soit considérée comme terminée", "c) Planifier le prochain sprint", "d) Gérer les congés de l'équipe"],
+                        answer: "b) Définir les critères pour qu'une User Story soit considérée comme terminée"
+                    },
+                    {
+                        question: "Quelle valeur Scrum encourage l'équipe à être transparente sur le travail et les problèmes ?",
+                        options: ["a) Engagement", "b) Concentration", "c) Ouverture", "d) Courage"],
+                        answer: "c) Ouverture"
+                    },
+                    {
+                        question: "Le Planning Poker utilise quelle suite numérique pour l'estimation ?",
+                        options: ["a) Nombres pairs", "b) Nombres impairs", "c) Suite de Fibonacci", "d) Multiples de 10"],
+                        answer: "c) Suite de Fibonacci"
+                    },
+                    {
+                        question: "Quel est l'objectif principal de la Sprint Retrospective ?",
+                        options: ["a) Présenter le produit au client", "b) Planifier le prochain sprint", "c) Améliorer continuellement les processus de l'équipe", "d) Attribuer les tâches individuelles"],
+                        answer: "c) Améliorer continuellement les processus de l'équipe"
+                    },
+                    {
+                        question: "Kanban est né du concept de :",
+                        options: ["a) Gestion en cascade", "b) Lean Manufacturing", "c) Six Sigma", "d) PMP"],
+                        answer: "b) Lean Manufacturing"
+                    }
+                ];
+
+                let currentQuestionIndex = 0;
+                let score = 0;
+                let timeLeft = 45;
+                let timerInterval;
+                let selectedOption = null;
+
+                const quizStartScreen = document.getElementById('quiz-start-screen');
+                const quizQuestionScreen = document.getElementById('quiz-question-screen');
+                const quizResultsScreen = document.getElementById('quiz-results-screen');
+                const startQuizBtn = document.getElementById('start-quiz-btn');
+                const nextQuestionBtn = document.getElementById('next-question-btn');
+                const restartQuizBtn = document.getElementById('restart-quiz-btn');
+                const currentQuestionNumberSpan = document.getElementById('current-question-number');
+                const totalQuestionsSpan = document.getElementById('total-questions');
+                const timeLeftSpan = document.getElementById('time-left');
+                const quizQuestionText = document.getElementById('quiz-question-text');
+                const quizOptionsDiv = document.getElementById('quiz-options');
+                const finalScoreSpan = document.getElementById('final-score');
+                const medalMessage = document.getElementById('medal-message');
+
+                totalQuestionsSpan.textContent = quizQuestions.length;
+
+                function startQuiz() {
+                    quizStartScreen.classList.add('hidden');
+                    quizQuestionScreen.classList.remove('hidden');
+                    currentQuestionIndex = 0;
+                    score = 0;
+                    loadQuestion();
+                }
+
+                function loadQuestion() {
+                    if (currentQuestionIndex < quizQuestions.length) {
+                        const questionData = quizQuestions[currentQuestionIndex];
+                        quizQuestionText.textContent = questionData.question;
+                        quizOptionsDiv.innerHTML = '';
+                        selectedOption = null;
+                        nextQuestionBtn.disabled = true;
+                        nextQuestionBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                        
+                        questionData.options.forEach(option => {
+                            const optionElement = document.createElement('div');
+                            optionElement.textContent = option;
+                            optionElement.classList.add('quiz-option');
+                            optionElement.addEventListener('click', () => selectOption(optionElement, option));
+                            quizOptionsDiv.appendChild(optionElement);
+                        });
+
+                        currentQuestionNumberSpan.textContent = currentQuestionIndex + 1;
+                        resetTimer();
+                        startTimer();
+                    } else {
+                        showResults();
+                    }
+                }
+
+                function selectOption(element, option) {
+                    if (selectedOption === null) { // Only allow selection if no option is chosen yet for this question
+                        selectedOption = option;
+                        // Remove selected class from all options
+                        Array.from(quizOptionsDiv.children).forEach(opt => opt.classList.remove('selected'));
+                        // Add selected class to the clicked option
+                        element.classList.add('selected');
+                        nextQuestionBtn.disabled = false;
+                        nextQuestionBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    }
+                }
+
+                function checkAnswer() {
+                    clearInterval(timerInterval);
+                    const questionData = quizQuestions[currentQuestionIndex];
+                    const correctOptionElement = Array.from(quizOptionsDiv.children).find(
+                        opt => opt.textContent === questionData.answer
+                    );
+
+                    if (selectedOption === questionData.answer) {
+                        score++;
+                        if (correctOptionElement) {
+                            correctOptionElement.classList.add('correct');
+                        }
+                    } else {
+                        const selectedOptionElement = Array.from(quizOptionsDiv.children).find(
+                            opt => opt.textContent === selectedOption
+                        );
+                        if (selectedOptionElement) {
+                            selectedOptionElement.classList.add('incorrect');
+                        }
+                        if (correctOptionElement) {
+                            correctOptionElement.classList.add('correct');
+                        }
+                    }
+                    // Disable further clicks on options
+                    Array.from(quizOptionsDiv.children).forEach(opt => opt.style.pointerEvents = 'none');
+                    nextQuestionBtn.disabled = false;
+                    nextQuestionBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+
+                function nextQuestion() {
+                    checkAnswer(); // Ensure answer is checked even if timer runs out or user clicks next
+                    currentQuestionIndex++;
+                    setTimeout(() => { // Small delay to show correct/incorrect styling
+                        loadQuestion();
+                    }, 1000);
+                }
+
+                function startTimer() {
+                    timeLeft = 45;
+                    timeLeftSpan.textContent = timeLeft;
+                    timerInterval = setInterval(() => {
+                        timeLeft--;
+                        timeLeftSpan.textContent = timeLeft;
+                        if (timeLeft <= 0) {
+                            clearInterval(timerInterval);
+                            checkAnswer(); // Check answer when time runs out
+                            setTimeout(() => { // Small delay to show correct/incorrect styling
+                                currentQuestionIndex++;
+                                loadQuestion();
+                            }, 1000);
+                        }
+                    }, 1000);
+                }
+
+                function resetTimer() {
+                    clearInterval(timerInterval);
+                    timeLeft = 45;
+                    timeLeftSpan.textContent = timeLeft;
+                }
+
+                function showResults() {
+                    quizQuestionScreen.classList.add('hidden');
+                    quizResultsScreen.classList.remove('hidden');
+                    finalScoreSpan.textContent = score;
+
+                    const percentage = (score / quizQuestions.length) * 100;
+                    if (percentage >= 80) {
+                        medalMessage.textContent = "Félicitations ! Vous avez gagné une médaille ! 🏅 Bravo !";
+                        medalMessage.classList.add('text-[#FF9800]');
+                    } else {
+                        medalMessage.textContent = "Continuez à pratiquer ! 💪";
+                        medalMessage.classList.remove('text-[#FF9800]');
+                    }
+                }
+
+                startQuizBtn.addEventListener('click', startQuiz);
+                nextQuestionBtn.addEventListener('click', nextQuestion);
+                restartQuizBtn.addEventListener('click', startQuiz); // Restart button also calls startQuiz
+            });
+        } // Fin de la condition d'initialisation
+    </script>
+</body>
+</html>
